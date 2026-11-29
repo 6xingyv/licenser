@@ -1,0 +1,19 @@
+
+
+      
+
+        
+
+             <<var;name="__xml_bullet_0";original="1.";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">> 
+          you can do what you want with it
+        
+
+        
+
+             <<var;name="__xml_bullet_1";original="2.";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">> 
+          I refuse any responsibility for the consequences
+        
+
+      
+
+    

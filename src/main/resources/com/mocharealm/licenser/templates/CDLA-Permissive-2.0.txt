@@ -1,0 +1,127 @@
+
+
+             <<beginOptional>>
+                
+Community Data License Agreement - Permissive - Version 2.0
+
+            <<endOptional>> 
+
+            
+This is the Community Data License Agreement - Permissive, Version 2.0 (the "agreement"). Data Provider(s) and Data Recipient(s) agree as follows:
+
+
+            
+
+                
+
+                     <<var;name="__xml_bullet_0";original="1.";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">> 
+                    Provision of the Data
+                    
+
+                        
+
+                             <<var;name="__xml_bullet_1";original="1.1.";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">> 
+                            A Data Recipient may use, modify, and share the Data made available by Data Provider(s) under this agreement if that Data Recipient follows the terms of this agreement.
+                        
+
+                        
+
+                             <<var;name="__xml_bullet_2";original="1.2.";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">> 
+                            This agreement does not impose any restriction on a Data Recipient's use, modification, or sharing of any portions of the Data that are in the public domain or that may be used, modified, or shared under any other legal exception or limitation.
+                        
+
+                    
+
+                
+
+                
+
+                     <<var;name="__xml_bullet_3";original="2.";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">> 
+                    Conditions for Sharing Data
+                    
+
+                        
+
+                             <<var;name="__xml_bullet_4";original="2.1.";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">> 
+                            A Data Recipient may share Data, with or without modifications, so long as the Data Recipient makes available the text of this agreement with the shared Data.
+                        
+
+                    
+
+                
+
+                
+
+                     <<var;name="__xml_bullet_5";original="3.";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">> 
+                    No Restrictions on Results
+                    
+
+                        
+
+                             <<var;name="__xml_bullet_6";original="3.1.";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">> 
+                            This agreement does not impose any restriction or obligations with respect to the use, modification, or sharing of Results.
+                        
+
+                    
+
+                
+
+                
+
+                     <<var;name="__xml_bullet_7";original="4.";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">> 
+                    No Warranty; Limitation of Liability
+                    
+
+                        
+
+                             <<var;name="__xml_bullet_8";original="4.1.";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">> 
+                            All Data Recipients receive the Data subject to the following terms:
+                            
+THE DATA IS PROVIDED ON AN "AS IS" BASIS, WITHOUT REPRESENTATIONS, WARRANTIES OR CONDITIONS OF ANY KIND, EITHER EXPRESS OR IMPLIED INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OR CONDITIONS OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.
+
+                            
+NO DATA PROVIDER SHALL HAVE ANY LIABILITY FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING WITHOUT LIMITATION LOST PROFITS), HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE DATA OR RESULTS, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+
+                        
+
+                    
+
+                
+
+                
+
+                     <<var;name="__xml_bullet_9";original="5.";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">> 
+                    Definitions
+                    
+
+                        
+
+                             <<var;name="__xml_bullet_10";original="5.1.";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">> 
+                            "Data" means the material received by a Data Recipient under this agreement.
+                        
+
+                        
+
+                             <<var;name="__xml_bullet_11";original="5.2.";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">> 
+                            "Data Provider" means any person who is the source of Data provided under this agreement and in reliance on a Data Recipient's agreement to its terms.
+                        
+
+                        
+
+                             <<var;name="__xml_bullet_12";original="5.3.";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">> 
+                            "Data Recipient" means any person who receives Data directly or indirectly from a Data Provider and agrees to the terms of this agreement.
+                        
+
+                        
+
+                             <<var;name="__xml_bullet_13";original="5.4.";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">> 
+                            "Results" means any outcome obtained by computational analysis of Data, including for example machine learning models and models' insights.
+                        
+
+                    
+
+                
+
+            
+
+        

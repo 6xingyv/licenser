@@ -1,0 +1,117 @@
+
+
+      
+
+        
+
+             <<var;name="__xml_bullet_0";original="1.";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">> 
+          You may make and give away verbatim copies of the source form of the software without
+             restriction, provided that you duplicate all of the original copyright notices and associated
+             disclaimers.
+        
+
+        
+
+             <<var;name="__xml_bullet_1";original="2.";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">> 
+          You may modify your copy of the software in any way, provided that you do at least ONE of the
+             following:
+        
+
+      
+
+      
+
+        
+
+             <<var;name="__xml_bullet_2";original="a)";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">> 
+          place your modifications in the Public Domain or otherwise make them Freely Available, such as by
+             posting said modifications to Usenet or an equivalent medium, or by allowing the author to
+             include your modifications in the software.
+        
+
+        
+
+             <<var;name="__xml_bullet_3";original="b)";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">> 
+          use the modified software only within your corporation or organization.
+        
+
+        
+
+             <<var;name="__xml_bullet_4";original="c)";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">> 
+          give non-standard binaries non-standard names, with instructions on where to get the original
+             software distribution.
+        
+
+        
+
+             <<var;name="__xml_bullet_5";original="d)";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">> 
+          make other distribution arrangements with the author.
+        
+
+        
+
+             <<var;name="__xml_bullet_6";original="3.";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">> 
+          You may distribute the software in object code or binary form, provided that you do at least ONE
+             of the following:
+        
+
+      
+
+      
+
+        
+
+             <<var;name="__xml_bullet_7";original="a)";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">> 
+          distribute the binaries and library files of the software, together with instructions (in the
+             manual page or equivalent) on where to get the original distribution.
+        
+
+        
+
+             <<var;name="__xml_bullet_8";original="b)";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">> 
+          accompany the distribution with the machine-readable source of the software.
+        
+
+        
+
+             <<var;name="__xml_bullet_9";original="c)";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">> 
+          give non-standard binaries non-standard names, with instructions on where to get the original
+             software distribution.
+        
+
+        
+
+             <<var;name="__xml_bullet_10";original="d)";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">> 
+          make other distribution arrangements with the author.
+        
+
+        
+
+             <<var;name="__xml_bullet_11";original="4.";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">> 
+          You may modify and include the part of the software into any other software (possibly
+             commercial). But some files in the distribution are not written by the author, so that they
+             are not under these terms.
+          
+For the list of those files and their copying conditions, see the file LEGAL.
+
+        
+
+        
+
+             <<var;name="__xml_bullet_12";original="5.";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">> 
+          The scripts and library files supplied as input to or produced as output from the software do not
+             automatically fall under the copyright of the software, but belong to whomever generated them,
+             and may be sold commercially, and may be aggregated with this software.
+        
+
+        
+
+             <<var;name="__xml_bullet_13";original="6.";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">> 
+          THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING,
+             WITHOUT LIMITATION, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+             PURPOSE.
+        
+
+      
+
+    

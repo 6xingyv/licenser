@@ -1,0 +1,12 @@
+
+
+          <<beginOptional>>
+            Copyright 1989-2019 by Donald Arseneau (Vancouver, Canada, asnd@triumf.ca)
+         <<endOptional>> 
+         
+
+             <<var;name="software";original="This software";match="This software|These macros">> may be freely transmitted, reproduced, or modified
+            for any purpose provided that this <<beginOptional>> copyright<<endOptional>> notice is left intact.
+         
+
+      

@@ -1,0 +1,7 @@
+.gradle/
+build/
+.kotlin/
+.resource-lsp/
+/ref/*
+!/ref/license-list-data
+!/ref/license-list-XML

@@ -1,0 +1,186 @@
+
+
+	 <<beginOptional>>
+		
+Minecraft Mod Public License
+
+		============================
+
+
+		
+Version 1.0.1
+
+	<<endOptional>> 
+
+	
+
+	
+ <<var;name="__xml_bullet_0";original="0.";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">>  Definitions
+
+	--------------
+
+	
+Minecraft: Denotes a copy of the Minecraft game licensed by Mojang AB
+
+
+	
+User: Anybody that interacts with the software in one of the following ways:
+
+	
+
+		
+ <<var;name="__xml_bullet_1";original="-";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">>  play
+
+		
+ <<var;name="__xml_bullet_2";original="-";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">>  decompile
+
+		
+ <<var;name="__xml_bullet_3";original="-";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">>  recompile or compile
+
+		
+ <<var;name="__xml_bullet_4";original="-";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">>  modify
+
+		
+ <<var;name="__xml_bullet_5";original="-";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">>  distribute
+
+	
+
+
+	
+Mod: The mod code designated by the present license, in source form, binary
+	form, as obtained standalone, as part of a wider distribution or resulting from
+	the compilation of the original or modified sources.
+
+
+	
+Dependency: Code required for the mod to work properly. This includes
+	dependencies required to compile the code as well as any file or modification
+	that is explicitely or implicitely required for the mod to be working.
+
+	
+
+
+	
+ <<var;name="__xml_bullet_6";original="1.";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">>  Scope
+
+	--------
+
+	
+The present license is granted to any user of the mod. As a prerequisite,
+	a user must own a legally acquired copy of Minecraft
+
+	
+
+
+	
+ <<var;name="__xml_bullet_7";original="2.";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">>  Liability
+
+	------------
+
+	
+This mod is provided 'as is' with no warranties, implied or otherwise. The owner
+	of this mod takes no responsibility for any damages incurred from the use of
+	this mod. This mod alters fundamental parts of the Minecraft game, parts of
+	Minecraft may not work with this mod installed. All damages caused from the use
+	or misuse of this mad fall on the user.
+
+	
+
+
+	
+ <<var;name="__xml_bullet_8";original="3.";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">>  Play rights
+
+	--------------
+
+	
+The user is allowed to install this mod on a client or a server and to play
+	without restriction.
+
+	
+
+
+	
+ <<var;name="__xml_bullet_9";original="4.";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">>  Modification rights
+
+	----------------------
+
+	
+The user has the right to decompile the source code, look at either the
+	decompiled version or the original source code, and to modify it.
+
+	
+
+
+	
+ <<var;name="__xml_bullet_10";original="5.";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">>  Derivation rights
+
+	--------------------
+
+	
+The user has the rights to derive code from this mod, that is to say to
+	write code that extends or instanciate the mod classes or interfaces, refer to
+	its objects, or calls its functions. This code is known as "derived" code, and
+	can be licensed under a license different from this mod.
+
+	
+
+
+	
+ <<var;name="__xml_bullet_11";original="6.";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">>  Distribution of original or modified copy rights
+
+	---------------------------------------------------
+
+	
+Is subject to distribution rights this entire mod in its various forms. This
+	include:
+
+	
+
+		
+ <<var;name="__xml_bullet_12";original="-";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">>  original binary or source forms of this mod files
+
+		
+ <<var;name="__xml_bullet_13";original="-";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">>  modified versions of these binaries or source files, as well as binaries
+			resulting from source modifications
+
+		
+ <<var;name="__xml_bullet_14";original="-";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">>  patch to its source or binary files
+
+		
+ <<var;name="__xml_bullet_15";original="-";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">>  any copy of a portion of its binary source files
+
+	
+
+
+	
+The user is allowed to redistribute this mod partially, in totality, or
+	included in a distribution.
+
+
+	
+When distributing binary files, the user must provide means to obtain its
+	entire set of sources or modified sources at no costs.
+
+
+	
+All distributions of this mod must remain licensed under the MMPL.
+
+
+	
+All dependencies that this mod have on other mods or classes must be licensed
+	under conditions comparable to this version of MMPL, with the exception of the
+	Minecraft code and the mod loading framework (e.g. ModLoader, ModLoaderMP or
+	Bukkit).
+
+
+	
+Modified version of binaries and sources, as well as files containing sections
+	copied from this mod, should be distributed under the terms of the present
+	license.
+
+	
+
+
+	
+
+	

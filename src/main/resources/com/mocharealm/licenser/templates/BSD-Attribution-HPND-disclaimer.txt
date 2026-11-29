@@ -1,0 +1,68 @@
+
+
+          <<beginOptional>>
+            Copyright (c) 1998-2003 Carnegie Mellon University.  All rights reserved.
+         <<endOptional>> 
+         
+
+		Redistribution and use in source and binary forms, with or without
+		modification, are permitted provided that the following conditions
+		are met:
+	 
+
+	 
+
+		
+
+			 <<var;name="__xml_bullet_0";original="1.";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">>  Redistributions of source code must retain the above copyright
+			notice, this list of conditions and the following disclaimer.
+		
+
+		
+
+			 <<var;name="__xml_bullet_1";original="2.";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">>  Redistributions in binary form must reproduce the above copyright
+			notice, this list of conditions and the following disclaimer in
+			the documentation and/or other materials provided with the
+			distribution.
+		
+
+		
+
+			 <<var;name="__xml_bullet_2";original="3.";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">>  The  <<var;name="name";original="name";match="name(\(s\))?">> " <<var;name="copyrightHolder";original="COPYRIGHT HOLDER";match=".+">> must not be used to
+			endorse or promote products derived from this software without
+			prior written permission.<<beginOptional>>  For permission or any <<beginOptional>> other<<endOptional>> legal
+			details, please contact
+
+			 <<var;name="address";original="Office of Technology Transfer  
+			Carnegie Mellon University  
+			5000 Forbes Avenue  
+			Pittsburgh, PA  15213-3890  
+			(412) 268-4387, fax: (412) 268-7395  
+			tech-transfer@andrew.cmu.edu  ";match=".+">><<endOptional>>
+		
+
+		
+
+			 <<var;name="__xml_bullet_6";original="4.";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">>  Redistributions of any form whatsoever must retain the following
+			acknowledgment:
+
+			"This product includes software developed by  <<var;name="developer1";original="Computing Services";match=".+">>
+
+			 <<var;name="developer2";original="at Carnegie Mellon University (http://www.cmu.edu/computing/).";match=".+">>"<<beginOptional>> .<<endOptional>>
+
+		
+
+	
+
+	
+
+		 <<var;name="copyrightHolderUpper1";original="COPYRIGHT HOLDER";match=".+">>  <<var;name="DISCLAIMS";original="DISCLAIMS";match="DISCLAIMS?">> ALL WARRANTIES WITH REGARD TO
+		THIS SOFTWARE, INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY
+		AND FITNESS, IN NO EVENT SHALL  <<var;name="copyrightHolderUpper2";original="COPYRIGHT HOLDER";match=".+">> BE LIABLE
+		FOR ANY SPECIAL, INDIRECT OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+		WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN
+		AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING
+		OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+        
+
+      

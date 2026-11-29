@@ -1,0 +1,103 @@
+package com.mocharealm.licenser.generation
+
+import com.mocharealm.licenser.catalog.ProjectCatalog
+import com.mocharealm.licenser.model.Model
+import com.mocharealm.licenser.metadata.Metadata
+import com.mocharealm.licenser.spdx.LicenseCatalog
+import java.io.File
+import java.util.SortedMap
+
+internal object Generator {
+    data class Rule(val id: String, val name: String?, val version: String?, val repository: String?, val includes: List<String>, val licenses: List<String>, val copyrights: List<String>, val licenseFiles: List<File>, val noticeFiles: List<File>)
+    data class Result(val projects: List<Model.Project>, val warnings: List<String>)
+    fun matchesModule(pattern: String, coordinate: Model.Coordinate, aliases: Collection<String>) = Model.matches(pattern, coordinate.ga()) || Model.matches(pattern, coordinate.gav()) || aliases.any { Model.matches(pattern, it) }
+    fun select(m: Model.Module, rules: List<Rule>): Rule? {
+        val found = rules.filter { r -> r.includes.any { matchesModule(it, m.coordinate, m.aliases) } }
+        require(found.size <= 1) { "Overlapping manual rules for ${m.coordinate.gav()}: ${found.map { it.id }}" }
+        return found.singleOrNull()
+    }
+    fun apply(m: Model.Module, r: Rule?) {
+        if (r == null) return
+        r.name?.let { m.name = it }; r.repository?.let { m.repository = Metadata.normalizeScm(it) }
+        if (r.licenses.isNotEmpty()) {
+            m.diagnostics.removeIf { it.startsWith("Unrecognized license:") }; m.licenses.clear()
+            r.licenses.forEach { s -> val id = Metadata.expression(s); require(id.isNotEmpty()) { "Invalid SPDX expression: $s" }; m.licenses.add(id) }
+        }
+        r.licenseFiles.forEach { LicenseCatalog.ingest(m, it.readText(), r.licenses.isEmpty()) }
+        r.noticeFiles.forEach { m.add("NOTICE", it.readText()) }
+        r.copyrights.forEach { m.add("COPYRIGHT", it) }
+    }
+    fun group(modules: SortedMap<Model.Coordinate, Model.Module>, rules: List<Rule>, excludes: List<String>): Result {
+        val out = sortedMapOf<String, Model.Project>(); val warnings = mutableListOf<String>()
+        for (m in modules.values) {
+            if (excludes.any { matchesModule(it, m.coordinate, m.aliases) }) continue
+            m.aliases.firstOrNull { it.startsWith("${m.coordinate.group}:") && isPlatformVariant(it, m.coordinate.ga()) }?.let { m.logical = it }
+            if (m.logical == m.coordinate.ga()) modules.keys.firstOrNull { it.group == m.coordinate.group && it.version == m.coordinate.version && isPlatformVariant(it.ga(), m.coordinate.ga()) }?.let { m.logical = it.ga() }
+            val r = select(m, rules); apply(m, r); Metadata.fallback(m)
+            val catalog = ProjectCatalog.find(m.coordinate, m.repository)
+            val id = when {
+                r != null -> "manual:${r.id}"
+                catalog != null -> "builtin:${catalog.id}"
+                m.repository.isNotBlank() -> "scm:${m.coordinate.group}|${m.repository}"
+                else -> "module:${m.logical}"
+            }
+            val repo = if (r?.repository != null) m.repository else catalog?.repository ?: m.repository
+            val name = r?.name ?: catalog?.name ?: if (repo.isNotBlank()) repo.substringAfterLast('/') else m.name.ifBlank { m.logical.substringAfter(':') }
+            out.getOrPut(id) { Model.Project(id, name, repo) }.modules.add(m)
+            warnings += m.diagnostics.map { "${m.coordinate.gav()}: $it" }
+        }
+        for (r in rules.filter { it.includes.isEmpty() }) {
+            require(!r.version.isNullOrBlank()) { "External project requires version: ${r.id}" }
+            val m = Model.Module(Model.Coordinate("external", r.id, r.version)); m.targets.add("external"); apply(m, r); Metadata.fallback(m)
+            val p = Model.Project("manual:${r.id}", r.name ?: r.id, m.repository, mutableListOf(m)); out[p.id] = p
+            warnings += m.diagnostics.map { "${m.coordinate.gav()}: $it" }
+        }
+        return Result(out.values.toList(), warnings.toList())
+    }
+    fun isPlatformVariant(root: String, variant: String) = variant.startsWith("$root-") && variant.substring(root.length + 1).matches(Regex("jvm|android(?:native(?:arm32|arm64|x86|x64))?|js|wasm(?:js|wasi)?|(?:ios|macos|tvos|watchos|linux|mingw)(?:x64|arm64|arm32|simulatorarm64|devicearm64|x86)|metadata"))
+    fun quote(s: String) = buildString {
+        append('"')
+        for (c in s) when(c) {
+            '\\' -> append("\\\\"); '"' -> append("\\\""); '$' -> append("\\$"); '\n' -> append("\\n"); '\r' -> append("\\r"); '\t' -> append("\\t")
+            else -> if (c.code < 32 || c.code == 127 || c.isSurrogate()) append("\\u${c.code.toString(16).padStart(4, '0')}") else append(c)
+        }
+        append('"')
+    }
+    fun list(strings: Collection<String>) = strings.joinToString(", ", "listOf(", ")", transform = ::quote)
+    fun kotlin(result: Result, pkg: String, cls: String) = buildString {
+        append("// Generated by ThirdParty. DO NOT EDIT.\npackage $pkg\n\npublic object $cls {\n")
+        append("    public data class Module(val group: String, val artifact: String, val version: String, val logicalModule: String, val targets: List<String>, val directTargets: List<String>, val licenses: List<String>, val declaredLicenses: List<String>, val legalTextIds: List<String>)\n")
+        append("    public data class Project(val id: String, val name: String, val repository: String, val modules: List<Module>)\n    public val noticesFileName: String = \"THIRD-PARTY-NOTICES.txt\"\n    public val projects: List<Project> by lazy { buildList {\n")
+        result.projects.indices.forEach { append("        add(project$it())\n") }; append("    } }\n")
+        result.projects.forEachIndexed { pi, p ->
+            append("    private fun project$pi(): Project = Project(${quote(p.id)}, ${quote(p.name)}, ${quote(p.repository)}, buildList {\n")
+            val chunks = p.modules.chunked(32)
+            chunks.indices.forEach { append("        addAll(modules${pi}_$it())\n") }; append("    })\n")
+            chunks.forEachIndexed { ci, modules ->
+                append("    private fun modules${pi}_$ci(): List<Module> = listOf(\n")
+                for (m in modules) {
+                    val c = m.coordinate
+                    append("        Module(${quote(c.group)}, ${quote(c.artifact)}, ${quote(c.version)}, ${quote(m.logical)}, ${list(m.targets)}, ${list(m.direct)}, ${list(m.licenses)}, ${list(m.declared)}, ${list(m.legal.values.map { it.hash() }.distinct().sorted())}),\n")
+                }
+                append("    )\n")
+            }
+        }
+        append("}\n")
+    }
+    fun notices(result: Result) = buildString {
+        append("THIRD-PARTY NOTICES\n===================\n\n")
+        val texts = sortedMapOf<String, String>()
+        for (p in result.projects) {
+            append("${p.name} [${p.id}]\n"); if (p.repository.isNotBlank()) append("${p.repository}\n")
+            for (m in p.modules) {
+                append("  ${m.coordinate.gav()}\n    Targets: ${m.targets.joinToString(", ")}\n    Licenses: ${m.licenses.joinToString("; ").ifEmpty { "UNKNOWN" }}\n")
+                m.declared.forEach { append("    Declared: $it\n") }
+                m.legal.values.forEach { l -> val h = l.hash(); texts[h] = l.body; append("    ${l.kind}: $h\n") }
+                m.diagnostics.forEach { append("    WARNING: $it\n") }
+            }
+            append('\n')
+        }
+        append("LEGAL TEXTS\n===========\n")
+        texts.forEach { (hash, body) -> append("\n----- $hash -----\n"); append(body); if (!body.endsWith('\n')) append('\n') }
+    }
+}

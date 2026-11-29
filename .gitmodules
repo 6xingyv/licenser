@@ -1,0 +1,6 @@
+[submodule "ref/license-list-data"]
+	path = ref/license-list-data
+	url = https://github.com/spdx/license-list-data.git
+[submodule "ref/license-list-XML"]
+	path = ref/license-list-XML
+	url = https://github.com/spdx/license-list-XML.git

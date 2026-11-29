@@ -1,0 +1,69 @@
+
+
+          <<beginOptional>>DL-DE->Zero-2.0<<endOptional>> 
+          <<beginOptional>>Datenlizenz Deutschland – Zero – Version 2.0<<endOptional>> 
+         
+
+            
+
+            
+Jede Nutzung ist ohne Einschränkungen oder Bedingungen zulässig.
+
+            
+Die bereitgestellten Daten und Metadaten dürfen für die kommerzielle und nicht kommerzielle Nutzung insbesondere
+
+            
+
+               
+
+                <<var;name="__xml_bullet_0";original="1.";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">> vervielfältigt, ausgedruckt, präsentiert, verändert, bearbeitet sowie an Dritte übermittelt werden;
+
+               
+
+                <<var;name="__xml_bullet_1";original="2.";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">> mit eigenen Daten und Daten Anderer zusammengeführt und zu selbständigen neuen Datensätzen verbunden werden;
+
+               
+
+                <<var;name="__xml_bullet_2";original="3.";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">> in interne und externe Geschäftsprozesse, Produkte und Anwendungen in öffentlichen und nicht öffentlichen elektronischen Netzwerken eingebunden werden.
+
+            
+
+
+         
+
+          <<beginOptional>>Data licence Germany – Zero – version 2.0<<endOptional>> 
+         
+
+            
+
+            
+Any use is permitted without restrictions or conditions.
+
+            
+The data and meta-data provided may, for commercial and non-commercial use, in particular
+
+            
+
+               
+
+                <<var;name="__xml_bullet_3";original="1.";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">> be copied, printed, presented, altered, processed and transmitted to third parties;
+
+               
+
+                <<var;name="__xml_bullet_4";original="2.";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">> be merged with own data and with the data of others and be combined to form new and independent datasets;
+
+               
+
+                <<var;name="__xml_bullet_5";original="3.";match="(?:[-*•‣▪◦]|\(?[0-9]+(?:\.[0-9]+)*[.)]?|\(?[A-Za-z][.)])?">> be integrated in internal and external business processes, products and applications in public and non-public electronic networks.
+
+            
+
+
+         
+
+         <<beginOptional>> 
+            
+URL: http://www.govdata.de/dl-de/zero-2-0
+
+         <<endOptional>>
+      

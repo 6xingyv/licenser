@@ -1,0 +1,94 @@
+[ktor]
+name = "Ktor"
+repository = "https://github.com/ktorio/ktor"
+include = ["io.ktor:*"]
+
+[kotlin]
+name = "Kotlin"
+repository = "https://github.com/JetBrains/kotlin"
+include = ["org.jetbrains.kotlin:*"]
+
+[kotlinx-coroutines]
+name = "kotlinx.coroutines"
+repository = "https://github.com/Kotlin/kotlinx.coroutines"
+repositoryAliases = ["https://github.com/Kotlin/kotlinx-coroutines"]
+include = ["org.jetbrains.kotlinx:kotlinx-coroutines", "org.jetbrains.kotlinx:kotlinx-coroutines-*"]
+
+[kotlinx-serialization]
+name = "kotlinx.serialization"
+repository = "https://github.com/Kotlin/kotlinx.serialization"
+repositoryAliases = ["https://github.com/Kotlin/kotlinx-serialization"]
+include = ["org.jetbrains.kotlinx:kotlinx-serialization", "org.jetbrains.kotlinx:kotlinx-serialization-*"]
+
+[kotlinx-datetime]
+name = "kotlinx-datetime"
+repository = "https://github.com/Kotlin/kotlinx-datetime"
+include = ["org.jetbrains.kotlinx:kotlinx-datetime", "org.jetbrains.kotlinx:kotlinx-datetime-*"]
+
+[kotlinx-io]
+name = "kotlinx-io"
+repository = "https://github.com/Kotlin/kotlinx-io"
+include = ["org.jetbrains.kotlinx:kotlinx-io", "org.jetbrains.kotlinx:kotlinx-io-*"]
+
+[atomicfu]
+name = "atomicfu"
+repository = "https://github.com/Kotlin/kotlinx-atomicfu"
+include = ["org.jetbrains.kotlinx:atomicfu", "org.jetbrains.kotlinx:atomicfu-*"]
+
+[okhttp]
+name = "OkHttp"
+repository = "https://github.com/square/okhttp"
+include = ["com.squareup.okhttp3:*"]
+
+[okio]
+name = "Okio"
+repository = "https://github.com/square/okio"
+include = ["com.squareup.okio:*"]
+
+[androidx]
+name = "AndroidX"
+repository = "https://android.googlesource.com/platform/frameworks/support"
+repositoryAliases = ["https://github.com/androidx/androidx"]
+include = ["androidx.*:*"]
+exclude = ["androidx.media3:*", "androidx.test:*", "androidx.test.*:*"]
+
+[androidx-media3]
+name = "AndroidX Media3"
+repository = "https://github.com/androidx/media"
+include = ["androidx.media3:*"]
+
+[compose-multiplatform]
+name = "Compose Multiplatform"
+repository = "https://github.com/JetBrains/compose-multiplatform"
+repositoryAliases = ["https://github.com/JetBrains/compose-multiplatform-core"]
+include = [
+    "org.jetbrains.compose:*",
+    "org.jetbrains.compose.*:*",
+    "org.jetbrains.androidx.lifecycle:*",
+    "org.jetbrains.androidx.navigation:*",
+    "org.jetbrains.androidx.navigation3:*",
+    "org.jetbrains.androidx.navigationevent:*",
+    "org.jetbrains.androidx.savedstate:*",
+    "org.jetbrains.androidx.window:*",
+]
+
+[coil]
+name = "Coil"
+repository = "https://github.com/coil-kt/coil"
+include = ["io.coil-kt:*", "io.coil-kt.coil3:*"]
+
+[koin]
+name = "Koin"
+repository = "https://github.com/InsertKoinIO/koin"
+include = ["io.insert-koin:*"]
+
+[sqldelight]
+name = "SQLDelight"
+repository = "https://github.com/sqldelight/sqldelight"
+repositoryAliases = ["https://github.com/square/sqldelight", "https://github.com/cashapp/sqldelight"]
+include = ["app.cash.sqldelight:*", "com.squareup.sqldelight:*"]
+
+[ksp]
+name = "Kotlin Symbol Processing"
+repository = "https://github.com/google/ksp"
+include = ["com.google.devtools.ksp:*"]
