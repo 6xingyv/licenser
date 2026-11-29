@@ -16,7 +16,17 @@ class ThirdPartyPlugin : Plugin<Project> {
             noticesDirectory.convention(project.layout.buildDirectory.dir("generated/thirdParty/notices"))
         }
         configureSources(project, task)
-        project.gradle.projectsEvaluated { task.configure { DependencySnapshot.capture(project, extension, this) } }
+        task.configure {
+            packageName.set(project.provider { extension.packageName })
+            className.set(project.provider { extension.className })
+            strict.set(project.provider { extension.strict })
+            exclusions.set(project.provider { extension.exclusions.toList() })
+            rules.set(project.provider { extension.projects.rules.values.map { GenerateTask.RuleInput(it) } })
+            // Defer resolution until Gradle snapshots the task inputs, after variants are finalized.
+            val snapshot by lazy { DependencySnapshot.capture(project, extension) }
+            modules.set(project.provider { snapshot.modules })
+            poms.set(project.provider { snapshot.poms })
+        }
     }
     private fun configureSources(project: Project, task: TaskProvider<GenerateTask>) {
         project.pluginManager.withPlugin("org.jetbrains.kotlin.multiplatform") {

@@ -23,7 +23,7 @@ import org.gradle.api.artifacts.result.UnresolvedDependencyResult
 import org.gradle.maven.MavenModule
 import org.gradle.maven.MavenPomArtifact
 
-/** Collects serializable task inputs during configuration, not during task execution. */
+/** Collects serializable task inputs from the finalized production configurations. */
 internal object DependencySnapshot {
     private data class Scope(val label: String, val configuration: Configuration)
     private fun coordinate(id: ModuleComponentIdentifier) = Model.Coordinate(id.group, id.module, id.version)
@@ -82,9 +82,9 @@ internal object DependencySnapshot {
             }
         }
     }
-    fun capture(project: Project, ext: ThirdPartyExtension, task: GenerateTask) {
-        task.packageName.set(ext.packageName); task.className.set(ext.className); task.strict.set(ext.strict)
-        task.exclusions.set(ext.exclusions.toList()); task.rules.set(ext.projects.rules.values.map { GenerateTask.RuleInput(it) })
+    data class Snapshot(val modules: List<GenerateTask.ModuleInput>, val poms: List<GenerateTask.PomInput>)
+
+    fun capture(project: Project, ext: ThirdPartyExtension): Snapshot {
         val all = sortedMapOf<Model.Coordinate, Collected>()
         val scopes = scopes(project, ext)
         if (scopes.isEmpty() && ext.projects.rules.isEmpty()) throw GradleException("ThirdParty: no production configurations found; use thirdParty.configuration(name)")
@@ -98,8 +98,10 @@ internal object DependencySnapshot {
             artifacts.forEach { a -> (a.id.componentIdentifier as? ModuleComponentIdentifier)?.let { all[coordinate(it)]?.artifacts?.add(a.file) } }
         }
         val poms = resolvePoms(project, all.values)
-        task.poms.set(poms.map { (id, file) -> GenerateTask.PomInput(id, file) })
-        task.modules.set(all.values.map { c -> GenerateTask.ModuleInput(c.coordinate.gav(), c.targets.toList(), c.direct.toList(), c.aliases.toList(), c.artifacts.sortedWith(compareBy<File> { it.name }.thenBy { it.absolutePath })) })
+        return Snapshot(
+            all.values.map { c -> GenerateTask.ModuleInput(c.coordinate.gav(), c.targets.toList(), c.direct.toList(), c.aliases.toList(), c.artifacts.sortedWith(compareBy<File> { it.name }.thenBy { it.absolutePath })) },
+            poms.map { (id, file) -> GenerateTask.PomInput(id, file) },
+        )
     }
     private fun resolvePoms(project: Project, all: Collection<Collected>): Map<String, File> {
         val poms = sortedMapOf<String, File>()
