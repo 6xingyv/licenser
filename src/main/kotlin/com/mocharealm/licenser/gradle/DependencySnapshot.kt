@@ -84,9 +84,13 @@ internal object DependencySnapshot {
     }
     data class Snapshot(val modules: List<GenerateTask.ModuleInput>, val poms: List<GenerateTask.PomInput>)
 
-    fun capture(project: Project, ext: ThirdPartyExtension): Snapshot {
+    fun capture(
+        project: Project,
+        ext: ThirdPartyExtension,
+        distribution: Pair<String, Configuration>? = null,
+    ): Snapshot {
         val all = sortedMapOf<Model.Coordinate, Collected>()
-        val scopes = scopes(project, ext)
+        val scopes = distribution?.let { listOf(Scope(it.first, it.second)) } ?: scopes(project, ext)
         if (scopes.isEmpty() && ext.projects.rules.isEmpty()) throw GradleException("ThirdParty: no production configurations found; use thirdParty.configuration(name)")
         scopes.forEach { visit(it.configuration.incoming.resolutionResult.rootComponent.get(), it.label, all) }
         all.values.removeIf { c -> ext.exclusions.any { Generator.matchesModule(it, c.coordinate, c.aliases) } }

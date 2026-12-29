@@ -84,6 +84,36 @@ internal object Generator {
         }
         append("}\n")
     }
+    private fun jsonString(value: String) = buildString {
+        append('"')
+        for (char in value) when (char) {
+            '"' -> append("\\\"")
+            '\\' -> append("\\\\")
+            else -> if (char < ' ') append("\\u").append(char.code.toString(16).padStart(4, '0')) else append(char)
+        }
+        append('"')
+    }
+
+    fun catalog(result: Result) = buildString {
+        append("{\"schemaVersion\":1,\"projects\":[")
+        result.projects.forEachIndexed { projectIndex, project ->
+            if (projectIndex != 0) append(',')
+            append("{\"id\":").append(jsonString(project.id))
+            append(",\"name\":").append(jsonString(project.name))
+            append(",\"repository\":").append(jsonString(project.repository))
+            append(",\"modules\":[")
+            project.modules.forEachIndexed { moduleIndex, module ->
+                if (moduleIndex != 0) append(',')
+                append("{\"coordinate\":").append(jsonString(module.coordinate.gav()))
+                append(",\"logicalModule\":").append(jsonString(module.logical))
+                append(",\"licenses\":").append(module.licenses.joinToString(",", "[", "]", transform = ::jsonString))
+                append('}')
+            }
+            append("]}")
+        }
+        append("]}\n")
+    }
+
     fun notices(result: Result) = buildString {
         append("THIRD-PARTY NOTICES\n===================\n\n")
         val texts = sortedMapOf<String, String>()

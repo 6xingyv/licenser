@@ -22,6 +22,9 @@ abstract class GenerateTask : DefaultTask() {
     @get:Nested abstract val modules: ListProperty<ModuleInput>
     @get:Nested abstract val rules: ListProperty<RuleInput>
     @get:Nested abstract val poms: ListProperty<PomInput>
+    /** Opt-in product resources; legacy Kotlin and NOTICE outputs retain their paths and contents. */
+    @get:Input @get:Optional abstract val productResourcesPrefix: Property<String>
+
     @get:OutputDirectory abstract val kotlinDirectory: DirectoryProperty
     @get:OutputDirectory abstract val noticesDirectory: DirectoryProperty
 
@@ -69,6 +72,15 @@ abstract class GenerateTask : DefaultTask() {
         val destination = root.resolve(pkg.replace('.', '/')).resolve("$cls.kt")
         if (Files.exists(root)) Files.walk(root).use { paths -> paths.filter { Files.isRegularFile(it) && it != destination }.forEach { Files.delete(it) } }
         Model.write(destination, Generator.kotlin(result, pkg, cls))
-        Model.write(noticesDirectory.get().asFile.toPath().resolve("THIRD-PARTY-NOTICES.txt"), Generator.notices(result))
+        val noticesRoot = noticesDirectory.get().asFile.toPath()
+        val prefix = productResourcesPrefix.orNull
+        if (prefix != null) {
+            require(prefix.matches(Regex("[A-Za-z0-9_-]+"))) { "Invalid product resource directory" }
+            val product = noticesRoot.resolve(prefix)
+            Model.write(product.resolve("catalog.json"), Generator.catalog(result))
+            Model.write(product.resolve("THIRD-PARTY-NOTICES.txt"), Generator.notices(result))
+        } else {
+            Model.write(noticesRoot.resolve("THIRD-PARTY-NOTICES.txt"), Generator.notices(result))
+        }
     }
 }
